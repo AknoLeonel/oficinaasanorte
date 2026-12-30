@@ -1,0 +1,11 @@
+{
+  "name": "oficinaasanorte",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "assets": "node scripts/assets.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": { "sharp": "^0.34.0" }
+}

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo sem dependencias",
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/service_mechanic.html",
+      "destination": "/servicos/mecanica-geral",
+      "permanent": true
+    },
+    {
+      "source": "/service_mechanic",
+      "destination": "/servicos/mecanica-geral",
+      "permanent": true
+    },
+    {
+      "source": "/service_diesel.html",
+      "destination": "/servicos/motor-a-diesel",
+      "permanent": true
+    },
+    {
+      "source": "/service_diesel",
+      "destination": "/servicos/motor-a-diesel",
+      "permanent": true
+    },
+    {
+      "source": "/service_battery.html",
+      "destination": "/servicos/baterias",
+      "permanent": true
+    },
+    {
+      "source": "/service_battery",
+      "destination": "/servicos/baterias",
+      "permanent": true
+    },
+    {
+      "source": "/service_oil.html",
+      "destination": "/servicos/troca-de-oleo",
+      "permanent": true
+    },
+    {
+      "source": "/service_oil",
+      "destination": "/servicos/troca-de-oleo",
+      "permanent": true
+    },
+    {
+      "source": "/service_alignment.html",
+      "destination": "/servicos/alinhamento-e-balanceamento",
+      "permanent": true
+    },
+    {
+      "source": "/service_alignment",
+      "destination": "/servicos/alinhamento-e-balanceamento",
+      "permanent": true
+    },
+    {
+      "source": "/service_suspension.html",
+      "destination": "/servicos/suspensao",
+      "permanent": true
+    },
+    {
+      "source": "/service_suspension",
+      "destination": "/servicos/suspensao",
+      "permanent": true
+    },
+    {
+      "source": "/service_electric.html",
+      "destination": "/servicos/auto-eletrica",
+      "permanent": true
+    },
+    {
+      "source": "/service_electric",
+      "destination": "/servicos/auto-eletrica",
+      "permanent": true
+    },
+    {
+      "source": "/service_exhaust.html",
+      "destination": "/servicos/escapamento",
+      "permanent": true
+    },
+    {
+      "source": "/service_exhaust",
+      "destination": "/servicos/escapamento",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/sobre",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/sobre",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contato",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contato",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/(styles|main)\\.(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(img|fonts|og)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ]
+}
