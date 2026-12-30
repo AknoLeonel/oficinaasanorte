@@ -59,9 +59,11 @@ function dial({ cls = '', numbers = true } = {}) {
 }
 
 /* ---------- peças ---------- */
-const DIM = { compass: [1500, 1198], diesel: [1500, 1132], fachada: [1500, 659], oficina: [1500, 1023], oleo: [1500, 1325], raptor: [1500, 1137], volvo: [1500, 1133], 'raptor-recorte': [1500, 850], 'volvo-recorte': [1500, 816] };
+const DIM = { compass: [1500, 1198], diesel: [1500, 1132], fachada: [1500, 659], oficina: [1500, 1023], oleo: [1500, 1325], raptor: [1500, 1137], volvo: [1500, 1133], 'raptor-recorte': [1500, 850], 'volvo-recorte': [1500, 816], 'hilux-recorte': [1083, 534] };
+// Larguras geradas por scripts/assets.mjs. A última nunca passa do tamanho original.
+const widths = (name) => { const max = DIM[name][0]; return name.endsWith('recorte') ? [640, max < 1500 ? 900 : 1000, max] : [480, 900, max]; };
 function img(name, alt, { sizes = '100vw', eager = false, cls = '' } = {}) {
-  const ws = name.endsWith('recorte') ? [640, 1000, 1500] : [480, 900, 1500]; const [w, h] = DIM[name];
+  const ws = widths(name); const [w, h] = DIM[name];
   return `<img${cls ? ` class="${cls}"` : ''} src="/img/${name}-${ws[1]}.webp" srcset="${ws.map((x) => `/img/${name}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 const btn = (href, label, { kind = 'main', ic = 'whats', ext = true } = {}) => `<a class="btn btn-${kind}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${ic ? icon(ic) : ''}<span>${label}</span></a>`;
@@ -153,7 +155,7 @@ ${dock}
 `;
 }
 const crumbNav = (items) => `<nav class="crumbs" aria-label="Você está em"><a href="/">Início</a>${items.map(([n, p], i) => (i === items.length - 1 ? `<span aria-current="page">${n}</span>` : `<a href="${p}">${n}</a>`)).join('')}</nav>`;
-const preloadImg = (name, sizes) => { const ws = name.endsWith('recorte') ? [640, 1000, 1500] : [480, 900, 1500]; return `<link rel="preload" as="image" type="image/webp" imagesrcset="${ws.map((w) => `/img/${name}-${w}.webp ${w}w`).join(', ')}" imagesizes="${sizes}" fetchpriority="high">\n`; };
+const preloadImg = (name, sizes) => { const ws = widths(name); return `<link rel="preload" as="image" type="image/webp" imagesrcset="${ws.map((w) => `/img/${name}-${w}.webp ${w}w`).join(', ')}" imagesizes="${sizes}" fetchpriority="high">\n`; };
 
 /* ---------- home ---------- */
 const LEVELS = { 1: ['Dá para agendar', 0.18], 2: ['Não adie', 0.62], 3: ['Resolva já', 0.93] };
@@ -195,17 +197,19 @@ const place = `<section class="place" id="onde-fica"><div class="wrap place-in">
 <div class="acts">${btn(SITE.maps, 'Traçar rota', { ic: 'pin' })}</div></div>
 <div class="map" data-map="${SITE.mapsEmbed}">${img('raptor', 'Picape em frente à entrada da Oficina Asa Norte, com a placa de marcas atendidas', { sizes: '(min-width:900px) 50vw, 100vw' })}<a class="btn btn-main" href="${SITE.maps}" target="_blank" rel="noopener">${icon('pin')}<span>Abrir mapa</span></a></div></div></section>`;
 
+// Cards presos às rodas da picape: traseira, dianteira e do outro lado.
+const WHEELS = [['suspensao', 'Suspensão', 'Firme no buraco'], ['alinhamento-e-balanceamento', 'Alinhamento', 'Volante reto, sem puxar'], ['mecanica-geral', 'Freios', 'Checados na revisão']];
 const HERO_SIZES = '(min-width:900px) 62vw, 118vw';
 export const home = (assets) => doc({
   assets, path: '/', cls: 'home',
   title: 'Oficina mecânica na Asa Norte, Brasília | 706 Norte',
   description: 'Oficina mecânica na SCLRN 706, Asa Norte: motor a diesel, bateria em casa, óleo, alinhamento, suspensão e elétrica. Nota 4,9 no Google. Peça orçamento.',
-  preload: preloadImg('raptor-recorte', HERO_SIZES),
+  preload: preloadImg('hilux-recorte', HERO_SIZES),
   ld: [faqLd(HOME_FAQ)],
   body: `<section class="hero" data-hero><div class="hero-bg" aria-hidden="true"><div class="band"></div>${dial({ cls: 'dial-h' })}</div>
 <div class="wrap hero-txt"><h1 class="h">${lines(['Oficina', 'mecânica na', 'Asa Norte.'])}</h1><p>Do óleo ao motor diesel, num só lugar, na 706 Norte. Cada serviço segue a especificação do fabricante do seu carro.</p><div class="acts">${btn(wa(MSG), 'Pedir orçamento')}<a class="more" href="#diagnostico">Meu carro está avisando</a></div>
 <a class="stars" href="${SITE.maps}" target="_blank" rel="noopener"><b>${SITE.rating.value}</b>${icon('star')}<span>${SITE.rating.count} avaliações no Google</span></a></div>
-<div class="truck">${img('raptor-recorte', 'Picape vermelha atendida na Oficina Asa Norte', { sizes: HERO_SIZES, eager: true })}</div></section>
+<div class="truck">${img('hilux-recorte', 'Picape Toyota Hilux cabine dupla', { sizes: HERO_SIZES, eager: true })}<ul class="tips">${WHEELS.map(([slug, t, d]) => `<li><a href="/servicos/${slug}"><b>${t}</b><span>${d}</span></a></li>`).join('')}</ul></div></section>
 <section class="brands" aria-label="Marcas atendidas"><div class="track"><ul>${SITE.brands.map((b) => `<li>${b}</li>`).join('')}</ul><ul aria-hidden="true">${SITE.brands.map((b) => `<li>${b}</li>`).join('')}</ul></div></section>
 ${diagnosis()}
 ${panels()}
@@ -287,5 +291,5 @@ export const notFound = (assets) => doc({
 });
 
 // Página usada só para gerar as imagens de compartilhamento (scripts/og.mjs).
-export const ogCard = (h1, image, css) => `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>og</title><link rel="stylesheet" href="${css}"><body class="og">${sprite()}<div class="og-img ${image.endsWith('recorte') ? 'cut' : ''}"><img src="/img/${image}-1500.webp" alt=""></div><div class="og-txt"><img src="/img/logo-negativo.svg" width="330" alt=""><div class="h">${lines(h1)}</div>${segs}<p>SCLRN 706, Asa Norte · ${SITE.phone}</p></div></body></html>`;
+export const ogCard = (h1, image, css) => `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>og</title><link rel="stylesheet" href="${css}"><body class="og">${sprite()}<div class="og-img ${image.endsWith('recorte') ? 'cut' : ''}"><img src="/img/${image}-${widths(image)[2]}.webp" alt=""></div><div class="og-txt"><img src="/img/logo-negativo.svg" width="330" alt=""><div class="h">${lines(h1)}</div>${segs}<p>SCLRN 706, Asa Norte · ${SITE.phone}</p></div></body></html>`;
 export { SERVICES, SITE, HOME_FAQ, CUT, hoursText };

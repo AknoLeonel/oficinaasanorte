@@ -104,7 +104,7 @@ writeFileSync(at('vercel.json'), `${JSON.stringify({
 const i = process.argv.indexOf('--og');
 if (i > 0) {
   mkdirSync(at('public/_og/'), { recursive: true });
-  const cards = [['padrao', ['Oficina mecânica', 'na Asa Norte.'], 'raptor-recorte'], ...SERVICES.map((s) => [s.slug, s.h1, P.CUT[s.slug] || s.photo])];
+  const cards = [['padrao', ['Oficina', 'mecânica na', 'Asa Norte.'], 'hilux-recorte'], ...SERVICES.map((s) => [s.slug, s.h1, P.CUT[s.slug] || s.photo])];
   for (const [n, h, im] of cards) writeFileSync(at(`public/_og/${n}.html`), P.ogCard(h, im, assets.css));
 }
 console.log(`${all.length} páginas geradas em public/`);

@@ -7,8 +7,9 @@ const path = (u) => decodeURIComponent(u.pathname).replace(/^\/([A-Z]:)/, '$1');
 const jobs = [];
 for (const f of readdirSync(src)) {
   const name = f.replace(/\.\w+$/, ''), cut = name.endsWith('-recorte');
-  for (const w of cut ? [640, 1000, 1500] : [480, 900, 1500]) {
-    jobs.push(sharp(path(src) + f).resize({ width: w }).webp({ quality: cut ? 80 : 74, alphaQuality: 85, effort: 5 })
+  const max = Math.min(1500, (await sharp(path(src) + f).metadata()).width);
+  for (const w of cut ? [640, max < 1500 ? 900 : 1000, max] : [480, 900, max]) {
+    jobs.push(sharp(path(src) + f).resize({ width: w }).webp({ quality: cut ? 84 : 74, alphaQuality: 85, effort: 5 })
       .toFile(`${path(out)}${name}-${w}.webp`).then((i) => console.log(`${name}-${w}`, `${i.width}x${i.height}`, `${Math.round(i.size / 1024)}KB`)));
   }
 }
